@@ -1,0 +1,990 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lecture 10 - Introduction to PHP</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 20px;
+            line-height: 1.6;
+            background: #f4f6f8;
+            color: #222;
+        }
+
+        h1 {
+            color: #075985;
+        }
+
+        h2 {
+            color: #0369a1;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 5px;
+        }
+
+        section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        pre {
+            background: #17202a;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+
+        button {
+            padding: 8px 14px;
+            background: #0369a1;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px 0;
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        .output {
+            background: #e8f4fd;
+            padding: 12px;
+            border-left: 4px solid #0284c7;
+            margin-top: 10px;
+            white-space: pre-wrap;
+        }
+
+        .note {
+            background: #fff7ed;
+            padding: 12px;
+            border-left: 4px solid #f97316;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Lecture 10: Introduction to PHP</h1>
+
+<p>
+    This interactive lecture demonstrates the PHP concepts using
+    HTML and JavaScript.
+</p>
+
+<div class="note">
+    <strong>Important:</strong>
+    PHP normally executes on a web server.
+    This page uses JavaScript to simulate the examples in the browser.
+    JavaScript is not PHP, and the PHP source code is not being executed.
+</div>
+
+
+<!-- =====================================================
+     1. VARIABLES AND DATA TYPES
+====================================================== -->
+
+<section>
+    <h2>1. Variables and Data Types</h2>
+
+    <p>
+        PHP variables start with $. JavaScript variables can be
+        declared using let, const, or var.
+    </p>
+
+    <pre>
+PHP:
+$name = "Ali";
+$age = 20;
+$cgpa = 3.45;
+$isStudent = true;
+
+JavaScript:
+let name = "Ali";
+let age = 20;
+let cgpa = 3.45;
+let isStudent = true;
+    </pre>
+
+    <button onclick="showVariables()">Run Example</button>
+
+    <div id="variablesOutput" class="output"></div>
+
+    <script>
+        function showVariables() {
+
+            // String: stores text.
+            let name = "Ali";
+
+            // Integer: stores a whole number.
+            let age = 20;
+
+            // Float: stores a decimal number.
+            let cgpa = 3.45;
+
+            // Boolean: stores true or false.
+            let isStudent = true;
+
+            // Array: stores multiple values.
+            let subjects = ["PHP", "HTML", "CSS"];
+
+            document.getElementById("variablesOutput").textContent =
+                "Name: " + name +
+                "\nAge: " + age +
+                "\nCGPA: " + cgpa +
+                "\nIs Student: " + isStudent +
+                "\nSubjects: " + subjects.join(", ");
+        }
+    </script>
+</section>
+
+
+<!-- =====================================================
+     2. COMMENTS
+====================================================== -->
+
+<section>
+    <h2>2. Comments</h2>
+
+    <pre>
+// Single-line comment
+
+/*
+Multi-line comment
+*/
+    </pre>
+
+    <p>
+        Comments are ignored by the programming language.
+        They are used to explain code to programmers.
+    </p>
+</section>
+
+
+<!-- =====================================================
+     3. CONCATENATION
+====================================================== -->
+
+<section>
+    <h2>3. String Concatenation</h2>
+
+    <p>
+        PHP uses the dot operator (.) to join strings.
+        JavaScript commonly uses + or template literals.
+    </p>
+
+    <pre>
+PHP:
+$day = "Today is Monday.";
+$weather = "It's very pleasant.";
+
+echo $day . " " . $weather;
+
+JavaScript:
+let day = "Today is Monday.";
+let weather = "It's very pleasant.";
+
+console.log(day + " " + weather);
+    </pre>
+
+    <button onclick="showConcatenation()">Run Example</button>
+
+    <div id="concatOutput" class="output"></div>
+
+    <script>
+        function showConcatenation() {
+
+            let day = "Today is Monday.";
+            let weather = "It's very pleasant.";
+
+            // The + operator joins strings in JavaScript.
+            let result = day + " " + weather;
+
+            document.getElementById("concatOutput").textContent = result;
+        }
+    </script>
+</section>
+
+
+<!-- =====================================================
+     4. ARITHMETIC OPERATORS
+====================================================== -->
+
+<section>
+    <h2>4. Arithmetic Operators</h2>
+
+    <pre>
++   Addition
+-   Subtraction
+*   Multiplication
+/   Division
+%   Modulus
+++  Increment
+--  Decrement
+    </pre>
+
+    <label>Enter first number:</label>
+    <input type="number" id="num1" value="10">
+
+    <label>Enter second number:</label>
+    <input type="number" id="num2" value="3">
+
+    <button onclick="calculate()">Calculate</button>
+
+    <div id="arithmeticOutput" class="output"></div>
+
+    <script>
+        function calculate() {
+
+            // Convert input strings into numbers.
+            let x = Number(document.getElementById("num1").value);
+            let y = Number(document.getElementById("num2").value);
+
+            let result = "";
+
+            result += "Addition: " + (x + y) + "\n";
+            result += "Subtraction: " + (x - y) + "\n";
+            result += "Multiplication: " + (x * y) + "\n";
+
+            // Division by zero is not meaningful for this example.
+            result += "Division: " +
+                (y !== 0 ? x / y : "Cannot divide by zero") + "\n";
+
+            result += "Modulus: " +
+                (y !== 0 ? x % y : "Undefined") + "\n";
+
+            // Demonstrate increment and decrement.
+            let a = x;
+            a++;
+            result += "After increment: " + a + "\n";
+
+            let b = x;
+            b--;
+            result += "After decrement: " + b;
+
+            document.getElementById("arithmeticOutput").textContent = result;
+        }
+    </script>
+</section>
+
+
+<!-- =====================================================
+     5. ASSIGNMENT OPERATORS
+====================================================== -->
+
+<section>
+    <h2>5. Assignment Operators</h2>
+
+    <pre>
+=   Assign
++=  Add and assign
+-=  Subtract and assign
+*=  Multiply and assign
+/=  Divide and assign
+%=  Modulus and assign
+    </pre>
+
+    <button onclick="assignmentExample()">Run Example</button>
+
+    <div id="assignmentOutput" class="output"></div>
+
+    <script>
+        function assignmentExample() {
+
+            let x = 10;
+            let y = 5;
+
+            let output = "";
+
+            x = y;
+            output += "x = y: " + x + "\n";
+
+            x = 10;
+            x += y;
+            output += "x += y: " + x + "\n";
+
+            x = 10;
+            x -= y;
+            output += "x -= y: " + x + "\n";
+
+            x = 10;
+            x *= y;
+            output += "x *= y: " + x + "\n";
+
+            x = 10;
+            x /= y;
+            output += "x /= y: " + x + "\n";
+
+            x = 10;
+            x %= 3;
+            output += "x %= 3: " + x + "\n";
+
+            let text = "Hello ";
+            text += "World";
+
+            output += "String concatenation assignment: " + text;
+
+            document.getElementById("assignmentOutput").textContent = output;
+        }
+    </script>
+</section>
+
+
+<!-- =====================================================
+     6. COMPARISON OPERATORS
+====================================================== -->
+
+<section>
+    <h2>6. Comparison Operators</h2>
+
+    <pre>
+==   Equal value
+!=   Not equal value
+===  Equal value and type
+!==  Not equal value or type
+>    Greater than
+<    Less than
+>=   Greater than or equal
+<=   Less than or equal
+    </pre>
+
+    <button onclick="comparisonExample()">Run Example</button>
+
+    <div id="comparisonOutput" class="output"></div>
+
+    <script>
+        function comparisonExample() {
+
+            let a = 5;
+            let b = 8;
+
+            let output = "";
+
+            output += "5 == 8: " + (a == b) + "\n";
+            output += "5 != 8: " + (a != b) + "\n";
+            output += "5 === '5': " + (5 === "5") + "\n";
+            output += "5 !== '5': " + (5 !== "5") + "\n";
+            output += "5 > 8: " + (a > b) + "\n";
+            output += "5 < 8: " + (a < b) + "\n";
+            output += "5 >= 8: " + (a >= b) + "\n";
+            output += "5 <= 8: " + (a <= b);
+
+            document.getElementById("comparisonOutput").textContent = output;
+        }
+    </script>
+</section>
+
+
+<!-- =====================================================
+     7. LOGICAL OPERATORS
+====================================================== -->
+
+<section>
+    <h2>7. Logical Operators</h2>
+
+    <pre>
+&&  AND
+||  OR
+!   NOT
+    </pre>
+
+    <button onclick="logicalExample()">Run Example</button>
+
+    <div id="logicalOutput" class="output"></div>
+
+    <script>
+        function logicalExample() {
+
+            let output = "";
+
+            output += "TRUE AND TRUE: " + (true && true) + "\n";
+            output += "TRUE OR FALSE: " + (true || false) + "\n";
+            output += "NOT TRUE: " + (!true) + "\n";
+
+            // XOR is true only when exactly one condition is true.
+            output += "TRUE XOR FALSE: " + (true !== false) + "\n";
+            output += "TRUE XOR TRUE: " + (true !== true);
+
+            document.getElementById("logicalOutput").textContent = output;
+        }
+    </script>
+</section>
+
+
+<!-- =====================================================
+     8. INCREMENT AND DECREMENT
+====================================================== -->
+
+<section>
+    <h2>8. Increment and Decrement</h2>
+
+    <pre>
+++x   Pre-increment
+x++   Post-increment
+--x   Pre-decrement
+x--   Post-decrement
+    </pre>
+
+    <button onclick="incrementExample()">Run Example</button>
+
+    <div id="incrementOutput" class="output"></div>
+
+    <script>
+        function incrementExample() {
+
+            let x = 5;
+
+            let preIncrement = ++x;
+
+            x = 5;
+
+            let postIncrement = x++;
+
+            let afterPostIncrement = x;
+
+            x = 5;
+
+            let preDecrement = --x;
+
+            x = 5;
+
+            let postDecrement = x--;
+
+            let afterPostDecrement = x;
+
+            document.getElementById("incrementOutput").textContent =
+                "Pre-increment: " + preIncrement +
+                "\nPost-increment: " + postIncrement +
+                "\nValue after post-increment: " + afterPostIncrement +
+                "\nPre-decrement: " + preDecrement +
+                "\nPost-decrement: " + postDecrement +
+                "\nValue after post-decrement: " + afterPostDecrement;
+        }
+    </script>
+</section>
+
+
+<!-- =====================================================
+     9. STRING OPERATORS
+====================================================== -->
+
+<section>
+    <h2>9. String Operators</h2>
+
+    <button onclick="stringExample()">Run Example</button>
+
+    <div id="stringOutput" class="output"></div>
+
+    <script>
+        function stringExample() {
+
+            let text = "PHP is a server-side language.";
+
+            // Concatenate strings using +.
+            let result = "Combining multiple " + text;
+
+            // Concatenation assignment.
+            result += " by using the assignment operator.";
+
+            document.getElementById("stringOutput").textContent = result;
+        }
+    </script>
+</section>
+
+
+<!-- =====================================================
+     10. ARRAY OPERATORS
+====================================================== -->
+
+<section>
+    <h2>10. Array Operators</h2>
+
+    <p>
+        PHP array union combines arrays using their keys.
+        JavaScript does not have an identical array-union operator.
+    </p>
+
+    <button onclick="arrayOperatorExample()">Run Example</button>
+
+    <div id="arrayOperatorOutput" class="output"></div>
+
+    <script>
+        function arrayOperatorExample() {
+
+            let x = { a: "Apple", b: "Banana" };
+            let y = { c: "Cherry", d: "Date" };
+
+            // JavaScript object spread combines object properties.
+            let union = { ...x, ...y };
+
+            document.getElementById("arrayOperatorOutput").textContent =
+                JSON.stringify(union, null, 2);
+        }
+    </script>
+</section>
+
+
+<!-- =====================================================
+     11. CONDITIONAL ASSIGNMENT
+====================================================== -->
+
+<section>
+    <h2>11. Conditional Assignment Operators</h2>
+
+    <pre>
+Ternary:
+condition ? value1 : value2
+
+Null coalescing in PHP:
+$username = $_GET["username"] ?? "Guest";
+
+JavaScript equivalent:
+let username = searchParams.get("username") ?? "Guest";
+    </pre>
+
+    <button onclick="conditionalAssignmentExample()">Run Example</button>
+
+    <div id="conditionalOutput" class="output"></div>
+
+    <script>
+        function conditionalAssignmentExample() {
+
+            let age = 20;
+
+            // Ternary operator.
+            let status = age >= 18 ? "Adult" : "Minor";
+
+            // Null coalescing equivalent.
+            let username =
+                new URLSearchParams(window.location.search).get("username")
+                ?? "Guest";
+
+            document.getElementById("conditionalOutput").textContent =
+                "Status: " + status +
+                "\nUsername: " + username;
+        }
+    </script>
+</section>
+
+
+<!-- =====================================================
+     12. CONDITIONAL STATEMENTS
+====================================================== -->
+
+<section>
+    <h2>12. Conditional Statements</h2>
+
+    <label>Enter marks:</label>
+    <input type="number" id="marks" value="75">
+
+    <button onclick="conditionExample()">Check Grade</button>
+
+    <div id="conditionOutput" class="output"></div>
+
+    <script>
+        function conditionExample() {
+
+            let marks = Number(document.getElementById("marks").value);
+
+            let output = "";
+
+            // IF statement.
+            if (marks >= 50) {
+                output += "You passed.\n";
+            }
+
+            // IF...ELSE.
+            if (marks >= 50) {
+                output += "Pass\n";
+            } else {
+                output += "Fail\n";
+            }
+
+            // IF...ELSEIF...ELSE equivalent.
+            if (marks >= 80) {
+                output += "Grade A";
+            } else if (marks >= 70) {
+                output += "Grade B";
+            } else if (marks >= 60) {
+                output += "Grade C";
+            } else {
+                output += "Grade D";
+            }
+
+            document.getElementById("conditionOutput").textContent = output;
+        }
+    </script>
+</section>
+
+
+<!-- =====================================================
+     13. SWITCH
+====================================================== -->
+
+<section>
+    <h2>13. Switch Statement</h2>
+
+    <label>Enter day number (1–3):</label>
+    <input type="number" id="dayNumber" value="2">
+
+    <button onclick="switchExample()">Show Day</button>
+
+    <div id="switchOutput" class="output"></div>
+
+    <script>
+        function switchExample() {
+
+            let day = Number(document.getElementById("dayNumber").value);
+
+            let result;
+
+            switch (day) {
+
+                case 1:
+                    result = "Monday";
+                    break;
+
+                case 2:
+                    result = "Tuesday";
+                    break;
+
+                case 3:
+                    result = "Wednesday";
+                    break;
+
+                default:
+                    result = "Invalid day";
+            }
+
+            document.getElementById("switchOutput").textContent = result;
+        }
+    </script>
+</section>
+
+
+<!-- =====================================================
+     14. LOOPS
+====================================================== -->
+
+<section>
+    <h2>14. Loops</h2>
+
+    <button onclick="loopExample()">Run All Loops</button>
+
+    <div id="loopOutput" class="output"></div>
+
+    <script>
+        function loopExample() {
+
+            let output = "";
+
+            // WHILE LOOP
+            let i = 1;
+
+            while (i <= 5) {
+                output += "While: " + i + "\n";
+                i++;
+            }
+
+            // DO-WHILE LOOP
+            i = 1;
+
+            do {
+                output += "Do-while: " + i + "\n";
+                i++;
+            } while (i <= 5);
+
+            // FOR LOOP
+            for (let j = 1; j <= 5; j++) {
+                output += "For: " + j + "\n";
+            }
+
+            // FOREACH equivalent in JavaScript.
+            let subjects = ["PHP", "HTML", "CSS"];
+
+            for (let subject of subjects) {
+                output += "Subject: " + subject + "\n";
+            }
+
+            document.getElementById("loopOutput").textContent = output;
+        }
+    </script>
+</section>
+
+
+<!-- =====================================================
+     15. NUMERIC ARRAYS
+====================================================== -->
+
+<section>
+    <h2>15. Numeric Arrays</h2>
+
+    <button onclick="numericArrayExample()">Run Example</button>
+
+    <div id="numericArrayOutput" class="output"></div>
+
+    <script>
+        function numericArrayExample() {
+
+            // JavaScript arrays use zero-based indexing.
+            let days = ["Monday", "Tuesday", "Friday"];
+
+            let months = [];
+
+            months[0] = "January";
+            months[1] = "February";
+            months[2] = "March";
+
+            document.getElementById("numericArrayOutput").textContent =
+                "Day 0: " + days[0] +
+                "\nDay 1: " + days[1] +
+                "\nDay 2: " + days[2] +
+                "\nMonth 0: " + months[0] +
+                "\nMonth 1: " + months[1] +
+                "\nMonth 2: " + months[2];
+        }
+    </script>
+</section>
+
+
+<!-- =====================================================
+     16. ASSOCIATIVE ARRAYS
+====================================================== -->
+
+<section>
+    <h2>16. Associative Arrays</h2>
+
+    <p>
+        PHP associative arrays use named keys.
+        JavaScript objects provide similar key-value storage.
+    </p>
+
+    <button onclick="associativeArrayExample()">Run Example</button>
+
+    <div id="associativeOutput" class="output"></div>
+
+    <script>
+        function associativeArrayExample() {
+
+            let days = {
+                day1: "Monday",
+                day2: "Tuesday",
+                day3: "Friday"
+            };
+
+            let months = {
+                month1: "January",
+                month2: "February",
+                month3: "March"
+            };
+
+            document.getElementById("associativeOutput").textContent =
+                days.day1 + "\n" +
+                days.day2 + "\n" +
+                days.day3 + "\n" +
+                months.month1 + "\n" +
+                months.month2 + "\n" +
+                months.month3;
+        }
+    </script>
+</section>
+
+
+<!-- =====================================================
+     17. MULTIDIMENSIONAL ARRAYS
+====================================================== -->
+
+<section>
+    <h2>17. Multidimensional Arrays</h2>
+
+    <button onclick="multidimensionalExample()">Run Example</button>
+
+    <div id="multiOutput" class="output"></div>
+
+    <script>
+        function multidimensionalExample() {
+
+            // An object containing arrays.
+            let programs = {
+
+                CS: ["BSCS", "BSAI", "BSDS"],
+
+                EE: ["BSc EE", "MS EE", "Ph.D EE"]
+
+            };
+
+            let output = "";
+
+            output += programs.CS[0] + "\n";
+            output += programs.CS[1] + "\n";
+            output += programs.CS[2] + "\n";
+
+            output += programs.EE[0] + "\n";
+            output += programs.EE[1] + "\n";
+            output += programs.EE[2];
+
+            document.getElementById("multiOutput").textContent = output;
+        }
+    </script>
+</section>
+
+
+<!-- =====================================================
+     18. FUNCTIONS
+====================================================== -->
+
+<section>
+    <h2>18. Functions</h2>
+
+    <label>First number:</label>
+    <input type="number" id="functionX" value="10">
+
+    <label>Second number:</label>
+    <input type="number" id="functionY" value="20">
+
+    <button onclick="functionExample()">Add Numbers</button>
+
+    <div id="functionOutput" class="output"></div>
+
+    <script>
+        // Function definition.
+        // Parameters receive values when the function is called.
+
+        function addition(x, y) {
+
+            let sum = x + y;
+
+            return sum;
+        }
+
+        function functionExample() {
+
+            let x = Number(document.getElementById("functionX").value);
+            let y = Number(document.getElementById("functionY").value);
+
+            // Function call using arguments.
+            let result = addition(x, y);
+
+            document.getElementById("functionOutput").textContent =
+                "The sum of " + x + " and " + y + " is " + result;
+        }
+    </script>
+</section>
+
+
+<!-- =====================================================
+     19. GET FORM
+====================================================== -->
+
+<section>
+    <h2>19. Form Handling Using GET</h2>
+
+    <p>
+        GET sends form data through the URL.
+        This example demonstrates the browser-side equivalent
+        of PHP's $_GET.
+    </p>
+
+    <form id="getForm" method="get">
+
+        <label>Name:</label>
+        <input type="text" name="name">
+
+        <br>
+
+        <label>Email:</label>
+        <input type="text" name="email">
+
+        <br>
+
+        <button type="submit">Submit GET Form</button>
+
+    </form>
+
+    <div id="getOutput" class="output"></div>
+
+    <script>
+        // Read GET parameters from the URL.
+        let getParams = new URLSearchParams(window.location.search);
+
+        let getName = getParams.get("name");
+        let getEmail = getParams.get("email");
+
+        if (getName !== null && getEmail !== null) {
+
+            // textContent displays user input as text.
+            document.getElementById("getOutput").textContent =
+                "Welcome " + getName +
+                "\nYour email address is: " + getEmail;
+        }
+    </script>
+</section>
+
+
+<!-- =====================================================
+     20. POST FORM
+====================================================== -->
+
+<section>
+    <h2>20. Form Handling Using POST</h2>
+
+    <p>
+        POST sends form data in the request body.
+        This example uses JavaScript to simulate the form handling.
+    </p>
+
+    <form id="postForm">
+
+        <label>Name:</label>
+        <input type="text" name="post_name" required>
+
+        <br>
+
+        <label>Email:</label>
+        <input type="email" name="post_email" required>
+
+        <br>
+
+        <button type="submit">Submit POST Form</button>
+
+    </form>
+
+    <div id="postOutput" class="output"></div>
+
+    <script>
+        document.getElementById("postForm").addEventListener(
+            "submit",
+            function(event) {
+
+                // Prevent the browser from reloading the page.
+                event.preventDefault();
+
+                // FormData reads the submitted form fields.
+                let formData = new FormData(this);
+
+                let name = formData.get("post_name");
+                let email = formData.get("post_email");
+
+                document.getElementById("postOutput").textContent =
+                    "Welcome " + name +
+                    "\nYour email address is: " + email;
+            }
+        );
+    </script>
+</section>
+
+
+</body>
+</html>
